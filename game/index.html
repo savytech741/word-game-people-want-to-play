@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainspell — a word-chain game</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<main id="app">
+  <!-- ============ MENU / HOW TO PLAY ============ -->
+  <section id="screen-menu" class="screen">
+    <div class="logo">⛓️ CHAINSPELL</div>
+    <p class="tagline">One word leads to the next. How long can your chain grow?</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Chain it:</b> every word must start with the <b>last letter</b> of the word before it.</li>
+        <li><b>Spark it:</b> every word must also contain the glowing <b>spark letter</b>.</li>
+        <li><b>Beat the clock:</b> each word has its own timer — it shrinks as you level up.</li>
+        <li><b>Score big:</b> rare letters are worth more. Streaks multiply your points.</li>
+      </ol>
+      <p class="howto-note">3 hearts. Run out of time and you lose one. Chain 25 words to become <b>Word Master</b>.</p>
+      <p class="howto-keys">⌨️ Type a word, press <b>Enter</b> to play it · <b>Backspace</b> to fix it · 🖱️ click the buttons too</p>
+    </div>
+    <button id="btn-start" class="big-btn">▶ Start chaining</button>
+    <p class="best-line">Best chain: <span id="menu-best">0</span> words · Best score: <span id="menu-best-score">0</span></p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-stat"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-stat"><span class="hud-label">Level</span><span id="hud-level" class="hud-value">1</span></div>
+      <div class="hud-stat"><span class="hud-label">Chain</span><span id="hud-chain" class="hud-value">0</span></div>
+      <div class="hud-stat"><span class="hud-label">Hearts</span><span id="hud-hearts" class="hud-value">♥♥♥</span></div>
+    </header>
+    <div id="timer-wrap"><div id="timer-bar"></div><span id="timer-text">30s</span></div>
+
+    <div class="chain-box">
+      <div class="chain-label">YOUR CHAIN</div>
+      <div id="chain-list" class="chain-list"></div>
+    </div>
+
+    <div class="prompt-row">
+      <div class="prompt">
+        <span class="prompt-label">Next word must start with</span>
+        <span id="need-letter" class="need-letter">E</span>
+      </div>
+      <div class="prompt">
+        <span class="prompt-label">and contain the spark</span>
+        <span id="spark-letter" class="spark-letter">R</span>
+      </div>
+    </div>
+
+    <div class="input-row">
+      <input id="word-input" type="text" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" maxlength="12" placeholder="TYPE A WORD…" aria-label="Your word">
+      <button id="btn-play-word" class="play-btn">PLAY ↵</button>
+    </div>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+
+    <div class="actions-row">
+      <button id="btn-shuffle" class="small-btn">🔀 Shuffle spark <span id="shuffle-count">(1 left)</span></button>
+      <button id="btn-quit" class="small-btn">✕ Give up</button>
+    </div>
+    <p class="streak-line">Streak <span id="streak">0</span> · <span id="streak-note">play 3 in a row for a ×2 bonus</span></p>
+  </section>
+
+  <!-- ============ GAME OVER ============ -->
+  <section id="screen-over" class="screen hidden">
+    <div id="over-title" class="over-title">⏱️ Time's up!</div>
+    <p id="over-sub" class="over-sub"></p>
+    <div class="results">
+      <div class="result"><span class="result-label">Final score</span><span id="over-score" class="result-value">0</span></div>
+      <div class="result"><span class="result-label">Longest chain</span><span id="over-chain" class="result-value">0</span></div>
+      <div class="result"><span class="result-label">Level reached</span><span id="over-level" class="result-value">1</span></div>
+      <div class="result"><span class="result-label">Best word</span><span id="over-best-word" class="result-value">—</span></div>
+    </div>
+    <div class="chain-box">
+      <div class="chain-label">YOUR FINAL CHAIN</div>
+      <div id="over-chain-list" class="chain-list"></div>
+    </div>
+    <button id="btn-again" class="big-btn">↻ Play again</button>
+    <p class="best-line">Best score: <span id="over-best-score">0</span></p>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

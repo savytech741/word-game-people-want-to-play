@@ -1,0 +1,147 @@
+/* Chainspell — styles. Warm paper, ink letters, one glowing spark. */
+:root {
+  --paper: #fdf6e3;
+  --ink: #2b2118;
+  --ink-soft: #6b5d4f;
+  --accent: #e8590c;
+  --spark: #f08c00;
+  --spark-glow: #ffd43b;
+  --green: #2b8a3e;
+  --red: #c92a2a;
+  --card: #fffaf0;
+  --line: #e0cfa8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}
+#app { max-width: 760px; margin: 0 auto; padding: 24px 18px 40px; }
+.screen.hidden { display: none; }
+
+/* ---------- menu ---------- */
+.logo {
+  font-size: 56px; font-weight: 900; letter-spacing: 2px;
+  text-align: center; margin: 18px 0 4px; color: var(--ink);
+}
+.logo::after { content: "✨"; font-size: 34px; }
+.tagline { text-align: center; font-size: 19px; color: var(--ink-soft); margin: 0 0 22px; }
+.howto {
+  background: var(--card); border: 2px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin-bottom: 22px;
+}
+.howto h2 { margin: 0 0 10px; font-size: 22px; }
+.howto ol { margin: 0; padding-left: 22px; line-height: 1.85; font-size: 17px; }
+.howto-note { margin: 12px 0 0; font-size: 16px; }
+.howto-keys { margin: 10px 0 0; font-size: 14px; color: var(--ink-soft); }
+.big-btn {
+  display: block; margin: 0 auto; padding: 14px 42px; font-size: 22px; font-weight: 800;
+  font-family: inherit; color: #fff; background: var(--accent); border: none;
+  border-radius: 12px; cursor: pointer; box-shadow: 0 4px 0 #a83e05;
+}
+.big-btn:hover { background: #f76707; }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #a83e05; }
+.best-line { text-align: center; color: var(--ink-soft); font-size: 15px; margin-top: 16px; }
+
+/* ---------- HUD ---------- */
+.hud { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.hud-stat {
+  flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 10px;
+  padding: 8px 6px; text-align: center;
+}
+.hud-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); }
+.hud-value { display: block; font-size: 26px; font-weight: 900; }
+#hud-hearts { color: var(--red); letter-spacing: 2px; }
+
+/* ---------- timer ---------- */
+#timer-wrap {
+  position: relative; height: 26px; background: #efe3c2; border-radius: 13px;
+  overflow: hidden; margin-bottom: 16px; border: 2px solid var(--line);
+}
+#timer-bar { height: 100%; width: 100%; background: var(--green); transition: width 0.2s linear; }
+#timer-bar.low { background: var(--red); }
+#timer-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 14px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45);
+}
+
+/* ---------- chain ---------- */
+.chain-box {
+  background: var(--card); border: 2px solid var(--line); border-radius: 12px;
+  padding: 12px 14px; margin-bottom: 14px; min-height: 96px;
+}
+.chain-label { font-size: 12px; letter-spacing: 2px; color: var(--ink-soft); margin-bottom: 8px; }
+.chain-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chain-word {
+  background: var(--ink); color: #fff; font-weight: 800; font-size: 18px;
+  padding: 5px 12px; border-radius: 8px; letter-spacing: 1px;
+}
+.chain-word.start { background: var(--ink-soft); }
+.chain-word .pts { font-size: 12px; color: var(--spark-glow); margin-left: 4px; }
+.chain-arrow { color: var(--accent); font-weight: 900; font-size: 18px; }
+
+/* ---------- prompt ---------- */
+.prompt-row { display: flex; gap: 12px; margin-bottom: 14px; }
+.prompt {
+  flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 12px;
+  padding: 10px; text-align: center;
+}
+.prompt-label { display: block; font-size: 13px; color: var(--ink-soft); margin-bottom: 4px; }
+.need-letter {
+  font-size: 40px; font-weight: 900; color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 10px; display: inline-block;
+  width: 56px; height: 56px; line-height: 50px;
+}
+.spark-letter {
+  font-size: 40px; font-weight: 900; color: #7c2d12;
+  background: var(--spark-glow); border: 3px solid var(--spark);
+  border-radius: 50%; display: inline-block; width: 56px; height: 56px; line-height: 50px;
+  box-shadow: 0 0 18px var(--spark-glow);
+}
+
+/* ---------- input ---------- */
+.input-row { display: flex; gap: 10px; margin-bottom: 10px; }
+#word-input {
+  flex: 1; font-size: 26px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+  font-family: inherit; padding: 12px 14px; border: 3px solid var(--ink); border-radius: 12px;
+  background: #fff; color: var(--ink); min-width: 0;
+}
+#word-input:focus { outline: none; border-color: var(--accent); }
+#word-input.shake { animation: shake 0.35s; border-color: var(--red); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); } 75% { transform: translateX(7px); }
+}
+.play-btn {
+  padding: 0 26px; font-size: 20px; font-weight: 900; font-family: inherit;
+  color: #fff; background: var(--green); border: none; border-radius: 12px; cursor: pointer;
+  box-shadow: 0 4px 0 #1b5e20;
+}
+.play-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1b5e20; }
+.feedback { min-height: 28px; font-size: 17px; font-weight: 700; text-align: center; }
+.feedback.good { color: var(--green); }
+.feedback.bad { color: var(--red); }
+.feedback.info { color: var(--ink-soft); }
+
+.actions-row { display: flex; justify-content: center; gap: 12px; margin-top: 6px; }
+.small-btn {
+  padding: 9px 16px; font-size: 15px; font-weight: 700; font-family: inherit;
+  background: var(--card); color: var(--ink); border: 2px solid var(--line);
+  border-radius: 10px; cursor: pointer;
+}
+.small-btn:hover { border-color: var(--accent); }
+.streak-line { text-align: center; color: var(--ink-soft); font-size: 15px; margin-top: 14px; }
+
+/* ---------- game over ---------- */
+.over-title { font-size: 44px; font-weight: 900; text-align: center; margin: 10px 0 4px; }
+.over-title.win { color: var(--green); }
+.over-sub { text-align: center; font-size: 18px; color: var(--ink-soft); margin: 0 0 20px; }
+.results { display: flex; gap: 10px; margin-bottom: 16px; }
+.result {
+  flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 12px;
+  padding: 12px 6px; text-align: center;
+}
+.result-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); }
+.result-value { display: block; font-size: 24px; font-weight: 900; margin-top: 4px; }
